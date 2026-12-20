@@ -8,7 +8,9 @@
 |---|---|
 | `index.html` | 메인: 하늘·구름 히어로, 오늘의 말씀 띠, 검색, 성탄 배너, 추천 성당, 지도와 목록, 착한 목자 그림 |
 | `nha-tho.html?id=ham-long` | 성당 상세: 다음 미사, 요일별 미사 시간, 고해·성체조배 안내, 연락처, 지도, 길찾기, 공유 |
-| `ban-do-hanh-huong.html` | 내 순례 지도: 34개 성·시를 눌러 색칠, 브라우저에 저장, 이미지로 저장 |
+| `ban-do-hanh-huong.html` | 내 순례 지도: 34개 성·시를 눌러 색칠, 로그인하면 계정에 저장, 이미지로 저장 |
+| `dang-nhap.html` | 가입(세례명·이름·이메일·비밀번호), 로그인, 비밀번호 찾기 |
+| `trang-cua-toi.html` | 마이 페이지: 프로필, 순례 통계, 저장한 성당, 로그아웃, 탈퇴 |
 
 ## 데이터
 
@@ -23,6 +25,20 @@
 - `LOI_CHUA`: 오늘의 말씀 띠 문구 (사용 허락을 받은 번역본으로 넣어 주세요)
 - `FORM_URL`: 정보 수정 제안용 구글 폼 주소 (비워 두면 링크가 숨겨져요)
 - `BANNER`: 메인 배너 문구와 링크
+
+## 로그인 켜기 (Supabase)
+
+1. https://supabase.com 가입 → **New project** (지역은 Singapore 추천, DB 비밀번호는 따로 보관).
+2. 왼쪽 **SQL Editor → New query**에 `supabase/schema.sql` 내용을 붙여넣고 **Run**.
+3. **Authentication → URL Configuration**
+   - Site URL: `https://baoyen1107.github.io/denvoichua/`
+   - Redirect URLs에 추가: `https://baoyen1107.github.io/denvoichua/**`
+4. **Authentication → Sign In / Providers → Email**: Enable, "Confirm email" 켜기(권장).
+5. **Project Settings → API**에서 `Project URL`과 `anon public` 키를 복사해 `assets/js/config.js`의 `SUPABASE_URL`, `SUPABASE_ANON_KEY`에 넣기.
+   - anon 키는 공개용이라 코드에 넣어도 됩니다. **service_role 키는 절대 넣지 마세요.**
+6. 실제 운영 시 기본 메일 발송량이 매우 적으므로 **Authentication → Emails → SMTP Settings**에 자체 SMTP(예: Gmail 앱 비밀번호, Resend 등)를 연결하세요.
+
+키를 비워 두면 로그인 메뉴가 숨겨지고, 순례 지도는 브라우저에만 저장됩니다.
 
 ## GitHub Pages에 올리기 — 주소: https://denvoichua.github.io
 

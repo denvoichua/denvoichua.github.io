@@ -26,7 +26,12 @@
     };
     $('svgBox').innerHTML = `<svg id="vn" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif" role="group" aria-label="Bản đồ 34 tỉnh thành Việt Nam">${paths}${labels}${dots(hs, dn)}${dots(ts, kh)}${lab(hs, 'QĐ. Hoàng Sa')}${lab(ts, 'QĐ. Trường Sa')}</svg>`;
     const svg = $('vn');
-    const toggle = (i) => { const n = geo.prov[i].n; state[n] = ((state[n] || 0) + 1) % 3; if (!state[n]) delete state[n]; save(); paint(); };
+    const toggle = (i) => {
+      const n = geo.prov[i].n;
+      state[n] = ((state[n] || 0) + 1) % 3;
+      if (!state[n]) delete state[n];
+      save(); paint(); syncOne(n);
+    };
     svg.addEventListener('click', (e) => { const p = e.target.closest('[data-i]'); if (p) toggle(+p.dataset.i); });
     svg.addEventListener('keydown', (e) => {
       const p = e.target.closest('[data-i]');
@@ -90,6 +95,37 @@
     state = {}; save(); paint();
   });
 
-  fetch('assets/data/vn34.json').then((r) => r.json()).then((g) => { geo = g; build(); })
+  // ---- Đồng bộ với tài khoản (nếu đã đăng nhập) ----
+  const A = window.AUTH;
+  let user = null;
+  const note = (t) => { const el = $('syncNote'); if (el) el.innerHTML = t; };
+
+  async function syncOne(n) {
+    if (!user) return;
+    const sb = A.client;
+    const { error } = state[n]
+      ? await sb.from('pilgrim_visits').upsert({ user_id: user.id, province: n, state: state[n], updated_at: new Date().toISOString() })
+      : await sb.from('pilgrim_visits').delete().eq('user_id', user.id).eq('province', n);
+    if (error) note('Chưa lưu được lên tài khoản. Hãy thử lại.');
+  }
+
+  async function loadAccount() {
+    if (!A || !A.enabled) { note('Đang lưu trên trình duyệt này'); return; }
+    user = await A.getUser();
+    if (!user) { note('Đang lưu trên trình duyệt này · <a href="dang-nhap.html">Đăng nhập</a> để lưu trên mọi thiết bị'); return; }
+    const sb = A.client;
+    const { data, error } = await sb.from('pilgrim_visits').select('province, state');
+    if (error) { note('Không tải được dữ liệu tài khoản.'); return; }
+    const remote = Object.fromEntries(data.map((r) => [r.province, r.state]));
+    // Đưa những tỉnh đã tô khi chưa đăng nhập lên tài khoản
+    const extra = Object.keys(state).filter((n) => !(n in remote)).map((n) => ({ user_id: user.id, province: n, state: state[n] }));
+    if (extra.length) await sb.from('pilgrim_visits').upsert(extra);
+    extra.forEach((r) => { remote[r.province] = r.state; });
+    state = remote; save();
+    if (geo) paint();
+    note('Đã lưu vào tài khoản của bạn');
+  }
+
+  fetch('assets/data/vn34.json').then((r) => r.json()).then((g) => { geo = g; build(); loadAccount(); })
     .catch(() => { $('svgBox').innerHTML = '<p class="empty">Không tải được bản đồ.</p>'; });
 })();

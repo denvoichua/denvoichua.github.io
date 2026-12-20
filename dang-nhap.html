@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập — Nhà Thờ Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220c">
+</head>
+<body>
+
+<section class="sky small" data-clouds='[[150,"-30px","left","3%"],[170,"0px","left","54%","c2"],[120,"-18px","right","5%","c3",0.9]]'>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5h6v5"/></svg>
+        Nhà Thờ Việt Nam
+      </a>
+      <nav class="nav" aria-label="Chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#ban-do">Nhà thờ</a>
+        <a href="ban-do-hanh-huong.html">Bản đồ hành hương</a>
+      </nav>
+    </header>
+  </div>
+</section>
+
+<main class="wrap auth-wrap">
+  <div class="card auth-card">
+    <div id="disabled" class="notice" hidden>Tính năng đăng nhập đang được chuẩn bị. Vui lòng quay lại sau.</div>
+
+    <div class="tabs" role="tablist" id="authTabs">
+      <button type="button" role="tab" data-tab="login" aria-selected="true">Đăng nhập</button>
+      <button type="button" role="tab" data-tab="signup" aria-selected="false">Đăng ký</button>
+    </div>
+
+    <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
+
+    <!-- Đăng nhập -->
+    <form id="loginForm" data-panel="login" novalidate>
+      <h1>Chào mừng trở lại</h1>
+      <label for="li-email">Email</label>
+      <input id="li-email" type="email" autocomplete="email" required>
+      <label for="li-pass">Mật khẩu</label>
+      <input id="li-pass" type="password" autocomplete="current-password" required>
+      <button class="btn full" type="submit">Đăng nhập</button>
+      <button class="link-btn" type="button" id="forgotBtn">Quên mật khẩu?</button>
+    </form>
+
+    <!-- Đăng ký -->
+    <form id="signupForm" data-panel="signup" hidden novalidate>
+      <h1>Tạo tài khoản</h1>
+      <p class="note" style="margin-top:-6px">Lưu bản đồ hành hương và nhà thờ yêu thích trên mọi thiết bị.</p>
+      <label for="su-tenthanh">Tên thánh</label>
+      <input id="su-tenthanh" type="text" placeholder="Ví dụ: Maria, Giuse" autocomplete="off" required>
+      <label for="su-hoten">Họ và tên</label>
+      <input id="su-hoten" type="text" autocomplete="name" required>
+      <label for="su-email">Email</label>
+      <input id="su-email" type="email" autocomplete="email" required>
+      <label for="su-pass">Mật khẩu <span class="note">(ít nhất 8 ký tự)</span></label>
+      <input id="su-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="su-pass2">Nhập lại mật khẩu</label>
+      <input id="su-pass2" type="password" autocomplete="new-password" minlength="8" required>
+      <label class="check"><input id="su-agree" type="checkbox" required><span>Tôi đồng ý để website lưu tên thánh, họ tên và email nhằm quản lý tài khoản. <a href="#rieng-tu">Xem chính sách</a></span></label>
+      <button class="btn full" type="submit">Đăng ký</button>
+    </form>
+
+    <!-- Quên mật khẩu -->
+    <form id="forgotForm" data-panel="forgot" hidden novalidate>
+      <h1>Quên mật khẩu</h1>
+      <p class="note">Nhập email đã đăng ký. Chúng tôi sẽ gửi đường dẫn để đặt lại mật khẩu.</p>
+      <label for="fg-email">Email</label>
+      <input id="fg-email" type="email" autocomplete="email" required>
+      <button class="btn full" type="submit">Gửi đường dẫn</button>
+      <button class="link-btn" type="button" data-goto="login">← Quay lại đăng nhập</button>
+    </form>
+
+    <!-- Đặt mật khẩu mới (mở từ email) -->
+    <form id="resetForm" data-panel="reset" hidden novalidate>
+      <h1>Đặt mật khẩu mới</h1>
+      <label for="rs-pass">Mật khẩu mới <span class="note">(ít nhất 8 ký tự)</span></label>
+      <input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="rs-pass2">Nhập lại mật khẩu mới</label>
+      <input id="rs-pass2" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn full" type="submit">Lưu mật khẩu</button>
+    </form>
+  </div>
+
+  <section class="card pad privacy" id="rieng-tu">
+    <h2>Chính sách quyền riêng tư</h2>
+    <ul>
+      <li>Chúng tôi chỉ lưu tên thánh, họ tên, email và dữ liệu bạn tự nhập (bản đồ hành hương, nhà thờ đã lưu).</li>
+      <li>Dữ liệu chỉ dùng để quản lý tài khoản của bạn và không chia sẻ cho bên thứ ba.</li>
+      <li>Mật khẩu được mã hóa; quản trị viên không xem được mật khẩu của bạn.</li>
+      <li>Bạn có thể tự xóa tài khoản và toàn bộ dữ liệu bất kỳ lúc nào trong Trang của tôi.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="serif" style="font-size:18px;margin-bottom:4px">Nhà Thờ Việt Nam</div>
+      Dự án phi lợi nhuận. © <span data-year></span>
+    </div>
+    <div class="links"><a href="index.html">Về trang chủ</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/config.js?v=20261220c"></script>
+<script src="assets/js/common.js?v=20261220c"></script>
+<script src="assets/js/auth.js?v=20261220c"></script>
+<script src="assets/js/login.js?v=20261220c"></script>
+</body>
+</html>
