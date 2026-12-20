@@ -8,10 +8,10 @@ window.SITE_CONFIG = {
   // Đăng nhập bằng Google (Firebase → Cài đặt dự án → Ứng dụng web → firebaseConfig).
   // Các giá trị này là công khai, được phép đặt trong mã website. Để trống apiKey thì tính năng đăng nhập tạm ẩn.
   FIREBASE: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    appId: ''
+    apiKey: 'AIzaSyDGi7PR8FTQHW-bbwCKs7ztBakVBiOCgNs',
+    authDomain: 'denvoichua-b25d4.firebaseapp.com',
+    projectId: 'denvoichua-b25d4',
+    appId: '1:505207676857:web:f15617589af73f999e2068'
   },
 
   // Dòng chữ chạy "Lời Chúa hôm nay". Thay bằng câu Lời Chúa từ nguồn được phép sử dụng.
