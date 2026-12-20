@@ -7,9 +7,15 @@
   const $ = (id) => document.getElementById(id);
   const { esc } = window.NT;
 
-  let state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { state = {}; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+  // Bộ nhớ tạm trên trình duyệt: { owner: uid hoặc null (chưa đăng nhập), data: { tỉnh: 1|2 } }
+  let owner = null, state = {};
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (raw && typeof raw === 'object' && 'data' in raw) { owner = raw.owner || null; state = raw.data || {}; }
+    else state = raw; // dữ liệu kiểu cũ (chưa có owner)
+  } catch (_) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ owner, data: state })); } catch (_) {} };
+  let ready = false; // chỉ cho tô màu sau khi biết người dùng là ai
 
   let geo;
 
@@ -27,6 +33,7 @@
     $('svgBox').innerHTML = `<svg id="vn" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif" role="group" aria-label="Bản đồ 34 tỉnh thành Việt Nam">${paths}${labels}${dots(hs, dn)}${dots(ts, kh)}${lab(hs, 'QĐ. Hoàng Sa')}${lab(ts, 'QĐ. Trường Sa')}</svg>`;
     const svg = $('vn');
     const toggle = (i) => {
+      if (!ready) return;
       const n = geo.prov[i].n;
       state[n] = ((state[n] || 0) + 1) % 3;
       if (!state[n]) delete state[n];
@@ -92,7 +99,9 @@
       return;
     }
     clearTimeout(armed); armed = null; b.textContent = 'Xóa và bắt đầu lại';
+    const removed = Object.keys(state);
     state = {}; save(); paint();
+    if (user) Promise.all(removed.map((n) => A.setVisit(user, n, 0))).catch(() => note('Chưa xóa được trên tài khoản. Hãy thử lại.'));
   });
 
   // ---- Đồng bộ với tài khoản (nếu đã đăng nhập) ----
@@ -107,20 +116,27 @@
   }
 
   async function loadAccount() {
-    if (!A || !A.enabled) { note('Đang lưu trên trình duyệt này'); return; }
-    user = await A.getUser();
-    if (!user) { note('Đang lưu trên trình duyệt này · <a href="dang-nhap.html">Đăng nhập</a> để lưu trên mọi thiết bị'); return; }
+    if (A && A.enabled) user = await A.getUser();
+    if (!user) {
+      // Người trước đã đăng xuất: không hiển thị bản đồ của họ
+      if (owner) { owner = null; state = {}; save(); }
+      note(A && A.enabled ? 'Đang lưu trên trình duyệt này · <a href="dang-nhap.html">Đăng nhập</a> để lưu trên mọi thiết bị' : 'Đang lưu trên trình duyệt này');
+      ready = true; if (geo) paint();
+      return;
+    }
     try {
       const rows = await A.listVisits(user);
       const remote = Object.fromEntries(rows.map((r) => [r.province, r.state]));
-      // Đưa những tỉnh đã tô khi chưa đăng nhập lên tài khoản
-      const extra = Object.keys(state).filter((n) => !(n in remote));
-      await Promise.all(extra.map((n) => A.setVisit(user, n, state[n])));
-      extra.forEach((n) => { remote[n] = state[n]; });
-      state = remote; save();
-      if (geo) paint();
+      // Chỉ đưa lên tài khoản những tỉnh đã tô khi CHƯA đăng nhập (không lấy của người khác)
+      if (!owner) {
+        const extra = Object.keys(state).filter((n) => !(n in remote));
+        await Promise.all(extra.map((n) => A.setVisit(user, n, state[n])));
+        extra.forEach((n) => { remote[n] = state[n]; });
+      }
+      owner = user.uid; state = remote; save();
       note('Đã lưu vào tài khoản của bạn');
-    } catch (e) { note('Không tải được dữ liệu tài khoản.'); }
+    } catch (e) { note('Không tải được dữ liệu tài khoản. Hãy tải lại trang.'); return; }
+    ready = true; if (geo) paint();
   }
 
   fetch('assets/data/vn34.json').then((r) => r.json()).then((g) => { geo = g; build(); loadAccount(); })

@@ -54,5 +54,7 @@
   });
 
   // Đã đăng nhập (hoặc vừa quay về sau khi đăng nhập kiểu chuyển trang)
-  A.getUser().then((u) => { if (u) afterSignIn(u); else show('signin'); });
+  A.getUser()
+    .then((u) => (u ? afterSignIn(u) : show('signin')))
+    .catch((e) => { show('signin'); say(A.message(e)); });
 })();

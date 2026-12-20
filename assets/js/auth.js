@@ -58,7 +58,11 @@
     }
   }
 
-  const signOut = () => auth.signOut();
+  const PILGRIM_KEY = 'nt_pilgrim_v1';
+  async function signOut() {
+    await auth.signOut();
+    try { localStorage.removeItem(PILGRIM_KEY); } catch (_) {}
+  }
 
   // Bản đồ hành hương
   async function listVisits(u) {
@@ -93,6 +97,7 @@
       await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
       await u.delete();
     }
+    try { localStorage.removeItem(PILGRIM_KEY); } catch (_) {}
   }
 
   // Thông báo lỗi dễ hiểu bằng tiếng Việt
@@ -100,6 +105,8 @@
     const code = (err && err.code) || '';
     const map = {
       'auth/popup-closed-by-user': 'Bạn đã đóng cửa sổ đăng nhập.',
+      'auth/popup-blocked': 'Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại.',
+      'auth/requires-recent-login': 'Vì lý do bảo mật, hãy đăng xuất, đăng nhập lại rồi thử lại.',
       'auth/cancelled-popup-request': 'Đang mở cửa sổ đăng nhập, vui lòng đợi.',
       'auth/unauthorized-domain': 'Tên miền này chưa được cho phép đăng nhập (cần thêm vào Firebase → Authentication → Authorized domains).',
       'auth/network-request-failed': 'Không có kết nối mạng. Vui lòng thử lại.',

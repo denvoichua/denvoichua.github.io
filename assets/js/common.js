@@ -25,15 +25,15 @@
       });
     });
     // Nền mây ở đáy một khối: data-floor="#màu"
-    document.querySelectorAll('[data-floor]').forEach((el) => {
+    document.querySelectorAll('[data-floor]').forEach((el, idx) => {
       const fill = el.dataset.floor;
       let back = '', front = '';
       for (let i = 0, x = -40; x < 1520; i++, x += 90) back += `<circle cx="${x}" cy="${120 + (i % 3) * 12}" r="${64 + (i * 37) % 30}"/>`;
       for (let i = 0, x = -20; x < 1500; i++, x += 70) front += `<circle cx="${x}" cy="${150 + (i % 2) * 12}" r="${52 + (i * 29) % 26}"/>`;
       el.insertAdjacentHTML('beforeend',
         `<svg class="cloud-floor" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs><filter id="fs"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
-          <g fill="#fff" opacity=".7" filter="url(#fs)">${back}</g>
+          <defs><filter id="fs${idx}"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+          <g fill="#fff" opacity=".7" filter="url(#fs${idx})">${back}</g>
           <g fill="${fill}">${front}<rect x="-100" y="160" width="1640" height="50"/></g></svg>`);
     });
     document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
