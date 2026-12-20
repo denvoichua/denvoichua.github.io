@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhà Thờ Việt Nam — Nhà thờ, giờ lễ và nơi hành hương</title>
+  <meta name="claude:search" content="Website thông tin nhà thờ và địa điểm hành hương Công giáo Việt Nam, giao diện bầu trời xanh với mây trôi. Tìm nhà thờ, xem giờ lễ kế tiếp, bản đồ và danh sách, kèm bản đồ hành hương tô màu theo tỉnh.">
+  <meta name="description" content="Tìm nhà thờ, giờ lễ và địa điểm hành hương Công giáo trên khắp Việt Nam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<section class="sky" data-clouds='[[300,"70px","left","1%",""],[180,"34px","left","62%","c2",0.95],[340,"250px","right","2%","c3",0.95],[150,"230px","left","-2%","c2",0.85],[120,"150px","left","38%","c3",0.8],[230,"410px","left","8%","",0.9]]' data-sparks='[["120px","30%",16],["210px","62%",12],["80px","84%",14],["330px","8%",12]]' data-floor="#EAF6FE">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5h6v5"/></svg>
+        Nhà Thờ Việt Nam
+      </a>
+      <nav class="nav" aria-label="Chính">
+        <a href="index.html" aria-current="page">Trang chủ</a>
+        <a href="#ban-do">Nhà thờ</a>
+        <a href="ban-do-hanh-huong.html">Bản đồ hành hương</a>
+      </nav>
+    </header>
+  </div>
+  <div class="hero">
+    <p class="eyebrow">Bình an cho tâm hồn</p>
+    <h1>Nhà Thờ Việt Nam</h1>
+    <p class="lead">Tìm nhà thờ, giờ lễ và những nơi hành hương để tĩnh lặng và cầu nguyện trên khắp Việt Nam.</p>
+    <div class="ticker">
+      <b>Lời Chúa hôm nay</b>
+      <div class="ticker-view"><div class="ticker-track" id="ticker"></div></div>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">Tìm kiếm</label>
+      <input id="q" type="search" placeholder="Tên nhà thờ, phường/xã, giáo phận…" autocomplete="off">
+      <button class="btn" type="submit">Tìm kiếm</button>
+    </form>
+    <div class="quick">
+      <button class="btn ghost" type="button" id="nearBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>
+        Nhà thờ gần tôi
+      </button>
+      <button class="btn ghost" type="button" id="todayBtn">Còn lễ hôm nay</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="banner" id="banner" data-clouds='[[240,"150px","left","36%","c2",0.55],[200,"-30px","left","-40px","c3",0.35]]' data-sparks='[["40px","46%",14],["90px","58%",10],["150px","40%",9],["24px","28%",10]]'>
+    <div aria-hidden="true" style="position:absolute;top:10px;right:15%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.9) 0%,rgba(255,230,160,.35) 30%,rgba(255,230,160,0) 65%)"></div>
+    <svg aria-hidden="true" width="120" height="250" viewBox="0 0 120 250" style="position:absolute;top:60px;right:calc(15% + 50px)"><path d="M60 0C63 26 70 34 96 38C70 42 63 50 60 76C57 50 50 42 24 38C50 34 57 26 60 0Z" fill="#FFF6D8"/><path d="M58 70L60 250L62 70Z" fill="#FFF1C4" opacity=".55"/></svg>
+    <svg aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:100%;height:110px"><path d="M0 70C200 30 360 40 520 70C700 100 860 40 1200 60L1200 120L0 120Z" fill="#BFDDF5"/><path d="M0 95C240 70 420 80 640 96C860 112 1000 80 1200 90L1200 120L0 120Z" fill="#E6F3FD"/></svg>
+    <svg aria-hidden="true" width="86" height="64" viewBox="0 0 86 64" style="position:absolute;right:calc(15% + 66px);bottom:30px"><path d="M6 30L43 4L80 30L74 30L74 62L12 62L12 30Z" fill="#2B5A8E"/><path d="M33 62L33 40C33 34 53 34 53 40L53 62Z" fill="#FFE7A6"/><path d="M2 32L43 2L84 32" fill="none" stroke="#2B5A8E" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="txt">
+      <p class="eyebrow" id="bEyebrow"></p>
+      <h2 id="bTitle"></h2>
+      <p id="bText"></p>
+      <a class="btn" id="bLink" href="#ban-do"></a>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <h2>Nhà thờ nổi bật</h2>
+        <p>Thông tin và giờ lễ được cập nhật từ cộng đoàn</p>
+      </div>
+      <a href="#ban-do" style="font-weight:600;padding:10px 0">Xem tất cả →</a>
+    </div>
+    <div class="grid-cards" id="featured"></div>
+  </div>
+</section>
+
+<section class="block" id="ban-do">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <h2>Khám phá trên bản đồ</h2>
+        <p id="countText">Đang tải dữ liệu…</p>
+      </div>
+    </div>
+    <div class="map-row">
+      <div id="map" role="region" aria-label="Bản đồ nhà thờ"></div>
+      <div class="list-col">
+        <div class="filters" id="filters"></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invite" data-clouds='[[260,"120px","left","4%","c2",0.95],[200,"60px","right","6%","c3",0.9],[150,"300px","right","10%","",0.8]]' data-floor="#FBFDFF">
+  <p class="eyebrow">Lời mời gọi</p>
+  <h2>“Hãy đến với Ta…”</h2>
+  <p class="note">[Trích dẫn đầy đủ — Sách, chương, câu]</p>
+  <div class="arch"><img src="assets/img/good-shepherd.jpg" alt="Chúa Giêsu Mục Tử Nhân Lành ôm chiên con"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="serif" style="font-size:18px;margin-bottom:4px">Nhà Thờ Việt Nam</div>
+      Dự án phi lợi nhuận. Thông tin tổng hợp từ các giáo phận và cộng đoàn. © <span data-year></span>
+    </div>
+    <div class="links">
+      <a href="ban-do-hanh-huong.html">Bản đồ hành hương</a>
+      <a id="formLink" href="#" rel="noopener" hidden>Gửi đề xuất sửa thông tin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

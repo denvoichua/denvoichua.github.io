@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ hành hương của tôi — Nhà Thờ Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<section class="sky small" data-clouds='[[150,"-30px","left","3%"],[170,"0px","left","54%","c2"],[120,"-18px","right","5%","c3",0.9]]'>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5h6v5"/></svg>
+        Nhà Thờ Việt Nam
+      </a>
+      <nav class="nav" aria-label="Chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#ban-do">Nhà thờ</a>
+        <a href="ban-do-hanh-huong.html" aria-current="page">Bản đồ hành hương</a>
+      </nav>
+    </header>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="pm-wrap">
+    <section class="card pm-map">
+      <h1 style="margin:0 0 4px;text-align:center;font-size:clamp(28px,5vw,36px)">Việt Nam tôi đã hành hương</h1>
+      <p class="note" style="text-align:center;margin:0 0 18px;font-size:15px">Bấm vào tỉnh để tô màu · bấm lần nữa để đổi trạng thái</p>
+      <div id="svgBox" aria-live="polite"><p class="empty">Đang tải bản đồ…</p></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:16px">
+        <div class="legend">
+          <span><i style="background:#2468A8"></i>Đã hành hương</span>
+          <span><i style="background:#E9C77B"></i>Đã ghé qua</span>
+          <span><i style="background:#DCE8F2"></i>Chưa đến</span>
+        </div>
+        <div style="font-size:20px;font-weight:700"><span id="score">0/34 (0%)</span> <span style="color:#2468A8">hoàn thành!</span></div>
+      </div>
+      <p class="note" style="text-align:right;margin:12px 0 0">34 tỉnh thành sau sáp nhập 2025 · Dữ liệu được lưu trên trình duyệt của bạn</p>
+    </section>
+
+    <aside class="pm-side">
+      <div class="stat">
+        <div style="font-size:14px;color:#C9D4E2;margin-bottom:6px">Đã hành hương</div>
+        <div class="big"><span id="count">0</span><span style="font-size:22px;color:#C9D4E2"> / 34 tỉnh thành</span></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div style="margin-top:14px;font-size:14px;color:#C9D4E2">Đã ghé qua thêm <span id="passed">0</span> tỉnh thành</div>
+      </div>
+      <div class="card pad">
+        <h2 style="font-size:18px;font-family:'Be Vietnam Pro',sans-serif;font-weight:700">Những nơi đã đến</h2>
+        <ul class="mass-list" id="visited"><li class="note">Chưa có tỉnh nào. Hãy bấm vào bản đồ!</li></ul>
+      </div>
+      <button class="btn" type="button" id="saveBtn" style="justify-content:center">Lưu ảnh bản đồ</button>
+      <button class="btn ghost" type="button" id="resetBtn" style="justify-content:center;border:1px solid #B7D0E6">Xóa và bắt đầu lại</button>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="serif" style="font-size:18px;margin-bottom:4px">Nhà Thờ Việt Nam</div>
+      Ranh giới tỉnh: Free-GIS-Data (nguyenduy1133). © <span data-year></span>
+    </div>
+    <div class="links"><a href="index.html">Về trang chủ</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/pilgrim.js"></script>
+</body>
+</html>
