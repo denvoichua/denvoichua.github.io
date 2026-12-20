@@ -27,7 +27,7 @@
       ['t7', 'Thứ Bảy', c['Lễ Thứ Bảy']],
       ['nt', 'Ngày thường', c['Lễ ngày thường (T2–T6)']]
     ];
-    const today = vnNow().day;
+    const today = vnNow ? vnNow().day : new Date().getDay();
     const startTab = today === 0 ? 'cn' : today === 6 ? 't7' : 'nt';
 
     page.innerHTML = `
