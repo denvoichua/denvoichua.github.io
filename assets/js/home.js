@@ -1,7 +1,7 @@
 // Trang chủ: Lời Chúa, banner, nhà thờ nổi bật, bản đồ và danh sách.
 (function () {
   const C = window.SITE_CONFIG;
-  const { loadChurches, norm, esc, nextMass, distanceKm, massesFor } = window.NT;
+  const { loadChurches, norm, esc, nextMass, distanceKm } = window.NT;
   const $ = (id) => document.getElementById(id);
 
   // Lời Chúa chạy chữ
@@ -78,8 +78,8 @@
   function initMap() {
     if (!window.L) { $('map').innerHTML = '<p class="empty">Không tải được bản đồ.</p>'; return; }
     map = L.map('map', { scrollWheelZoom: false }).setView([21.02, 105.84], 12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, attribution: '© OpenStreetMap © CARTO'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     layer = L.layerGroup().addTo(map);
     all.forEach((c) => {

@@ -36,7 +36,7 @@
 
 ## 사용한 것
 
-- 지도: Leaflet 1.9.4, 배경 지도 © OpenStreetMap © CARTO
+- 지도: Leaflet 1.9.4, 배경 지도 © OpenStreetMap (tile.openstreetmap.org)
 - 성·시 경계: Free-GIS-Data (nguyenduy1133), 2025년 개편 34개 성·시
 - 좌표: OpenStreetMap (ODbL)
 - 글꼴: Be Vietnam Pro, Lora (Google Fonts)

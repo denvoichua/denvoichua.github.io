@@ -1,7 +1,7 @@
 // Trang chi tiết một nhà thờ: nha-tho.html?id=ham-long
 (function () {
   const C = window.SITE_CONFIG;
-  const { loadChurches, esc, nextMass } = window.NT;
+  const { loadChurches, esc, nextMass, vnNow } = window.NT;
   const page = document.getElementById('page');
   const id = new URLSearchParams(location.search).get('id');
 
@@ -27,7 +27,7 @@
       ['t7', 'Thứ Bảy', c['Lễ Thứ Bảy']],
       ['nt', 'Ngày thường', c['Lễ ngày thường (T2–T6)']]
     ];
-    const today = new Date().getDay();
+    const today = vnNow().day;
     const startTab = today === 0 ? 'cn' : today === 6 ? 't7' : 'nt';
 
     page.innerHTML = `
@@ -91,7 +91,7 @@
 
     if (hasPos && window.L) {
       const m = L.map('dmap', { scrollWheelZoom: false }).setView([c.lat, c.lng], 16);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '© OpenStreetMap © CARTO' }).addTo(m);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
       L.marker([c.lat, c.lng], { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [30, 30], iconAnchor: [15, 30] }) }).addTo(m);
     }
   }

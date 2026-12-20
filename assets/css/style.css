@@ -105,6 +105,7 @@ section.block { padding: 56px 0 8px; }
 .empty { color: var(--muted); padding: 16px; }
 .pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--blue); border: 3px solid #fff; box-shadow: 0 4px 10px rgba(15,53,87,.35); }
 .pin.star { background: #C2603E; }
+.leaflet-tile-pane { filter: saturate(.55) brightness(1.04) hue-rotate(-8deg); }
 .leaflet-popup-content { font-family: 'Be Vietnam Pro', sans-serif; }
 
 /* ---------- Lời mời / Mục tử ---------- */

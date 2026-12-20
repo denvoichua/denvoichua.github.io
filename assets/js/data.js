@@ -96,10 +96,18 @@
 
   const DAY_NAMES = ['Chúa Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
-  function nextMass(c, now = new Date()) {
-    const cur = now.getHours() * 60 + now.getMinutes();
+  // Giờ hiện tại theo giờ Việt Nam (dù người xem ở nước khác)
+  function vnNow() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: +p.hour * 60 + +p.minute };
+  }
+
+  function nextMass(c) {
+    const now = vnNow();
+    const cur = now.min;
     for (let k = 0; k < 7; k++) {
-      const day = (now.getDay() + k) % 7;
+      const day = (now.day + k) % 7;
       const list = massesFor(c, day).filter((t) => k > 0 || t > cur);
       if (list.length) return { label: k === 0 ? 'Hôm nay' : k === 1 ? 'Ngày mai' : DAY_NAMES[day], time: fmt(list[0]) };
     }
@@ -113,5 +121,5 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
 
-  window.NT = { loadChurches, norm, esc, times, massesFor, nextMass, fmt, DAY_NAMES, distanceKm };
+  window.NT = { vnNow, loadChurches, norm, esc, times, massesFor, nextMass, fmt, DAY_NAMES, distanceKm };
 })();
