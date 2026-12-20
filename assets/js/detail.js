@@ -16,7 +16,7 @@
   }
 
   function render(c) {
-    document.title = `${c['Tên nhà thờ']} — Nhà Thờ Việt Nam`;
+    document.title = `${c['Tên nhà thờ']} — Đến Với Chúa`;
     const n = nextMass(c);
     const hasPos = isFinite(c.lat) && isFinite(c.lng);
     const dir = hasPos

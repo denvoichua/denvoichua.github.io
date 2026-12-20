@@ -1,4 +1,4 @@
-# Nhà Thờ Việt Nam
+# Đến Với Chúa
 
 베트남 성당·성지 정보 사이트입니다. 서버 없이 GitHub Pages에서 바로 돌아갑니다.
 
