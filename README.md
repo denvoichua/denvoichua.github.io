@@ -31,7 +31,7 @@
 1. https://console.firebase.google.com → **프로젝트 추가** (애널리틱스는 꺼도 됨).
 2. 프로젝트 홈에서 **`</>` 웹 앱 추가** → 나오는 `firebaseConfig`의 `apiKey`, `authDomain`, `projectId`, `appId`를 `assets/js/config.js`의 `FIREBASE`에 넣기. (공개 값이라 코드에 넣어도 됩니다.)
 3. **Authentication → 시작하기 → 로그인 방법 → Google** 사용 설정.
-4. **Authentication → 설정 → 승인된 도메인**에 `baoyen1107.github.io` 추가.
+4. **Authentication → 설정 → 승인된 도메인**에 `denvoichua.github.io` 추가.
 5. **Firestore Database → 데이터베이스 만들기** (위치 `asia-southeast1`, 프로덕션 모드) → **규칙** 탭에 `firebase/firestore.rules` 내용을 붙여넣고 **게시**.
 
 설정값을 비워 두면 로그인 메뉴가 숨겨지고, 순례 지도는 브라우저에만 저장됩니다.
