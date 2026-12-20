@@ -13,19 +13,16 @@
   }
 
   async function render(user) {
-    const sb = A.client;
-    const [profile, visitsRes, savedRes, churches] = await Promise.all([
-      A.getProfile(user),
-      sb.from('pilgrim_visits').select('province, state, updated_at').order('updated_at', { ascending: false }),
-      sb.from('saved_churches').select('church_id, created_at').order('created_at', { ascending: false }),
-      loadChurches()
+    const [profile, visits, savedIds, churches] = await Promise.all([
+      A.getProfile(user), A.listVisits(user), A.listSaved(user), loadChurches()
     ]);
-    const visits = visitsRes.data || [];
+    if (!profile || !profile.ten_thanh) { location.href = 'dang-nhap.html'; return; }
+    visits.sort((x, y) => (y.updatedAt || 0) - (x.updatedAt || 0));
     const done = visits.filter((v) => v.state === 1);
     const passed = visits.filter((v) => v.state === 2);
     const pct = Math.round((done.length / 34) * 100);
     const byId = Object.fromEntries(churches.map((c) => [c.id, c]));
-    const saved = (savedRes.data || []).map((s) => byId[s.church_id]).filter(Boolean);
+    const saved = savedIds.map((id) => byId[id]).filter(Boolean);
     const name = [profile.ten_thanh, profile.ho_ten].filter(Boolean).join(' ');
 
     page.innerHTML = `
@@ -62,7 +59,7 @@
 
           <div class="card pad">
             <h2>Nơi đã hành hương</h2>
-            ${done.length ? `<ul class="mass-list">${done.map((v) => `<li style="display:flex;justify-content:space-between;gap:10px"><span>${esc(v.province)}</span><span class="note">${new Date(v.updated_at).toLocaleDateString('vi-VN')}</span></li>`).join('')}</ul>` : '<p class="note">Chưa có. Hãy mở bản đồ và tô màu những tỉnh bạn đã hành hương.</p>'}
+            ${done.length ? `<ul class="mass-list">${done.map((v) => `<li style="display:flex;justify-content:space-between;gap:10px"><span>${esc(v.province)}</span><span class="note">${v.updatedAt ? v.updatedAt.toLocaleDateString('vi-VN') : ''}</span></li>`).join('')}</ul>` : '<p class="note">Chưa có. Hãy mở bản đồ và tô màu những tỉnh bạn đã hành hương.</p>'}
           </div>
 
           <div class="card pad">
@@ -83,21 +80,19 @@
       const ten_thanh = document.getElementById('ed-tt').value.trim();
       const ho_ten = document.getElementById('ed-ht').value.trim();
       const m = document.getElementById('edMsg');
-      const { error } = await sb.from('profiles').update({ ten_thanh, ho_ten }).eq('id', user.id);
-      if (error) { m.textContent = A.message(error); m.className = 'form-msg err'; return; }
-      await sb.auth.updateUser({ data: { ten_thanh, ho_ten } });
-      render(user);
+      if (!ten_thanh || !ho_ten) { m.textContent = 'Vui lòng nhập tên thánh và họ tên.'; m.className = 'form-msg err'; return; }
+      try { await A.saveProfile(user, { ten_thanh, ho_ten }); render(user); }
+      catch (err) { m.textContent = A.message(err); m.className = 'form-msg err'; }
     });
     document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await sb.auth.signOut();
+      await A.signOut();
       location.href = 'index.html';
     });
     let armed = false;
     document.getElementById('deleteBtn').addEventListener('click', async () => {
       if (!armed) { armed = true; document.getElementById('deleteNote').hidden = false; return; }
-      const { error } = await sb.rpc('delete_my_account');
-      if (error) { document.getElementById('deleteNote').textContent = A.message(error); return; }
-      await sb.auth.signOut();
+      try { await A.deleteAccount(user); }
+      catch (err) { document.getElementById('deleteNote').textContent = A.message(err); return; }
       try { localStorage.removeItem('nt_pilgrim_v1'); } catch (_) {}
       location.href = 'index.html';
     });
@@ -105,9 +100,7 @@
 
   if (!A.enabled) { needLogin('Tính năng đăng nhập đang được chuẩn bị. Vui lòng quay lại sau.'); return; }
 
-  // Chờ thư viện đọc phiên đăng nhập từ đường dẫn xác nhận email (nếu có)
-  A.client.auth.getSession().then(({ data }) => {
-    const u = data.session && data.session.user;
+  A.getUser().then((u) => {
     if (!u) needLogin('Đăng nhập để xem bản đồ hành hương và nhà thờ đã lưu của bạn.');
     else render(u).catch((e) => { page.innerHTML = `<p class="empty">${esc(A.message(e))}</p>`; });
   });

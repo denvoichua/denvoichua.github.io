@@ -115,16 +115,12 @@
       btn.querySelector('path').setAttribute('fill', on ? 'currentColor' : 'none');
     };
     if (!user) { btn.addEventListener('click', () => { location.href = 'dang-nhap.html'; }); return; }
-    const sb = A.client;
-    const { data } = await sb.from('saved_churches').select('church_id').eq('church_id', c.id).maybeSingle();
-    let on = !!data; paint(on);
+    let on = await A.isSaved(user, c.id).catch(() => false);
+    paint(on);
     btn.addEventListener('click', async () => {
       btn.disabled = true;
-      const { error } = on
-        ? await sb.from('saved_churches').delete().eq('user_id', user.id).eq('church_id', c.id)
-        : await sb.from('saved_churches').insert({ user_id: user.id, church_id: c.id });
+      try { await A.setSaved(user, c.id, !on); on = !on; paint(on); } catch (_) {}
       btn.disabled = false;
-      if (!error) { on = !on; paint(on); }
     });
   }
 

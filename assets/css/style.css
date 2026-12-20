@@ -191,3 +191,5 @@ label.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
 .privacy ul { margin: 0; padding-left: 18px; }
 .avatar { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: linear-gradient(160deg, #CFE6F8, #F2F8FE); display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-size: 36px; font-weight: 600; color: var(--blue-2); }
 #saveBtn[aria-pressed="true"] { color: #C2603E; border-color: #F0C5B6 !important; }
+.btn.google { background: #fff; color: #1F1F1F; border: 1px solid #C6D3E0; gap: 12px; }
+.btn.google:hover { background: #F5F9FD; color: #1F1F1F; }

@@ -5,10 +5,14 @@ window.SITE_CONFIG = {
   // Tên tab chứa dữ liệu nhà thờ
   SHEET_TAB: 'nha_tho',
 
-  // Đăng nhập (Supabase → Project Settings → API). Để trống thì tính năng đăng nhập tạm ẩn.
-  // Chỉ dán 'Project URL' và khóa 'anon public' (khóa công khai). KHÔNG dán khóa service_role.
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  // Đăng nhập bằng Google (Firebase → Cài đặt dự án → Ứng dụng web → firebaseConfig).
+  // Các giá trị này là công khai, được phép đặt trong mã website. Để trống apiKey thì tính năng đăng nhập tạm ẩn.
+  FIREBASE: {
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    appId: ''
+  },
 
   // Dòng chữ chạy "Lời Chúa hôm nay". Thay bằng câu Lời Chúa từ nguồn được phép sử dụng.
   LOI_CHUA: [

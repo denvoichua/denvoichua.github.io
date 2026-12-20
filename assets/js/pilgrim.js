@@ -102,28 +102,25 @@
 
   async function syncOne(n) {
     if (!user) return;
-    const sb = A.client;
-    const { error } = state[n]
-      ? await sb.from('pilgrim_visits').upsert({ user_id: user.id, province: n, state: state[n], updated_at: new Date().toISOString() })
-      : await sb.from('pilgrim_visits').delete().eq('user_id', user.id).eq('province', n);
-    if (error) note('Chưa lưu được lên tài khoản. Hãy thử lại.');
+    try { await A.setVisit(user, n, state[n] || 0); }
+    catch (e) { note('Chưa lưu được lên tài khoản. Hãy thử lại.'); }
   }
 
   async function loadAccount() {
     if (!A || !A.enabled) { note('Đang lưu trên trình duyệt này'); return; }
     user = await A.getUser();
     if (!user) { note('Đang lưu trên trình duyệt này · <a href="dang-nhap.html">Đăng nhập</a> để lưu trên mọi thiết bị'); return; }
-    const sb = A.client;
-    const { data, error } = await sb.from('pilgrim_visits').select('province, state');
-    if (error) { note('Không tải được dữ liệu tài khoản.'); return; }
-    const remote = Object.fromEntries(data.map((r) => [r.province, r.state]));
-    // Đưa những tỉnh đã tô khi chưa đăng nhập lên tài khoản
-    const extra = Object.keys(state).filter((n) => !(n in remote)).map((n) => ({ user_id: user.id, province: n, state: state[n] }));
-    if (extra.length) await sb.from('pilgrim_visits').upsert(extra);
-    extra.forEach((r) => { remote[r.province] = r.state; });
-    state = remote; save();
-    if (geo) paint();
-    note('Đã lưu vào tài khoản của bạn');
+    try {
+      const rows = await A.listVisits(user);
+      const remote = Object.fromEntries(rows.map((r) => [r.province, r.state]));
+      // Đưa những tỉnh đã tô khi chưa đăng nhập lên tài khoản
+      const extra = Object.keys(state).filter((n) => !(n in remote));
+      await Promise.all(extra.map((n) => A.setVisit(user, n, state[n])));
+      extra.forEach((n) => { remote[n] = state[n]; });
+      state = remote; save();
+      if (geo) paint();
+      note('Đã lưu vào tài khoản của bạn');
+    } catch (e) { note('Không tải được dữ liệu tài khoản.'); }
   }
 
   fetch('assets/data/vn34.json').then((r) => r.json()).then((g) => { geo = g; build(); loadAccount(); })
