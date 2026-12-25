@@ -1,8 +1,8 @@
 // Bản đồ hành hương: bấm tỉnh để tô màu, lưu trong trình duyệt (localStorage).
 (function () {
   const KEY = 'nt_pilgrim_v1';
-  const COLORS = { 0: '#DCE8F2', 1: '#2468A8', 2: '#E9C77B' };
-  const TEXT = { 0: '#3A5470', 1: '#FFFFFF', 2: '#3D2E08' };
+  const COLORS = { 0: '#EAD6D0', 1: '#1E3A6E', 2: '#E6C77C' };
+  const TEXT = { 0: '#5A3F38', 1: '#FFFFFF', 2: '#3D2E08' };
   const SHORT = { 'TP. Hồ Chí Minh': 'TP.HCM' };
   const $ = (id) => document.getElementById(id);
   const { esc } = window.NT;
@@ -28,9 +28,9 @@
     const dots = (list, owner) => list.map(([x, y]) => `<circle data-o="${owner}" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.8"/>`).join('');
     const lab = (list, t) => {
       const x = list.reduce((a, p) => a + p[0], 0) / list.length, y = Math.min(...list.map((p) => p[1]));
-      return `<text x="${x.toFixed(0)}" y="${(y - 8).toFixed(0)}" text-anchor="middle" font-size="9" font-style="italic" fill="#4A6480">${t}</text>`;
+      return `<text x="${x.toFixed(0)}" y="${(y - 8).toFixed(0)}" text-anchor="middle" font-size="9" font-style="italic" fill="#6B5A55">${t}</text>`;
     };
-    $('svgBox').innerHTML = `<svg id="vn" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Be Vietnam Pro, Arial, sans-serif" role="group" aria-label="Bản đồ 34 tỉnh thành Việt Nam">${paths}${labels}${dots(hs, dn)}${dots(ts, kh)}${lab(hs, 'QĐ. Hoàng Sa')}${lab(ts, 'QĐ. Trường Sa')}</svg>`;
+    $('svgBox').innerHTML = `<svg id="vn" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="group" aria-label="Bản đồ 34 tỉnh thành Việt Nam">${paths}${labels}${dots(hs, dn)}${dots(ts, kh)}${lab(hs, 'QĐ. Hoàng Sa')}${lab(ts, 'QĐ. Trường Sa')}</svg>`;
     const svg = $('vn');
     const toggle = (i) => {
       if (!ready) return;
@@ -77,7 +77,7 @@
     const W = geo.W, H = geo.H + 90;
     clone.setAttribute('viewBox', `0 -60 ${geo.W} ${H}`);
     clone.setAttribute('width', W * 2); clone.setAttribute('height', H * 2);
-    clone.insertAdjacentHTML('afterbegin', `<rect x="0" y="-60" width="${W}" height="${H}" fill="#EAF6FE"/><text x="${W / 2}" y="-28" text-anchor="middle" font-size="22" font-weight="700" fill="#0F3557">Việt Nam tôi đã hành hương</text>`);
+    clone.insertAdjacentHTML('afterbegin', `<rect x="0" y="-60" width="${W}" height="${H}" fill="#FBF0EC"/><text x="${W / 2}" y="-28" text-anchor="middle" font-size="22" font-weight="700" fill="#132A52">Việt Nam tôi đã hành hương</text>`);
     clone.insertAdjacentHTML('beforeend', `<text x="${W - 16}" y="${geo.H + 20}" text-anchor="end" font-size="16" font-weight="700" fill="#17324D">${done}/34 (${Math.round(done / 34 * 100)}%)</text>`);
     const data = new XMLSerializer().serializeToString(clone);
     const img = new Image();

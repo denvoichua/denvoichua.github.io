@@ -4,17 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bản đồ hành hương của tôi — Đến Với Chúa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261225a">
 </head>
 <body>
 
-<section class="sky small" data-clouds='[[150,"-30px","left","3%"],[170,"0px","left","54%","c2"],[120,"-18px","right","5%","c3",0.9]]'>
+<section class="head">
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="index.html">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5h6v5"/></svg>
+        <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 38 V18 Q8 4 20 2 Q32 4 32 18 V38 Z" fill="none" stroke="#E6C77C" stroke-width="2"/><rect x="18" y="9" width="4" height="22" fill="#E6C77C"/><rect x="12" y="14" width="16" height="4" fill="#E6C77C"/></svg>
         Đến Với Chúa
       </a>
       <nav class="nav" aria-label="Chính">
@@ -34,11 +32,11 @@
       <div id="svgBox" aria-live="polite"><p class="empty">Đang tải bản đồ…</p></div>
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:16px">
         <div class="legend">
-          <span><i style="background:#2468A8"></i>Đã hành hương</span>
-          <span><i style="background:#E9C77B"></i>Đã ghé qua</span>
-          <span><i style="background:#DCE8F2"></i>Chưa đến</span>
+          <span><i style="background:#1E3A6E"></i>Đã hành hương</span>
+          <span><i style="background:#E6C77C"></i>Đã ghé qua</span>
+          <span><i style="background:#EAD6D0"></i>Chưa đến</span>
         </div>
-        <div style="font-size:20px;font-weight:700"><span id="score">0/34 (0%)</span> <span style="color:#2468A8">hoàn thành!</span></div>
+        <div style="font-size:20px;font-weight:700"><span id="score">0/34 (0%)</span> <span style="color:#1E3A6E">hoàn thành!</span></div>
       </div>
       <p class="note" style="text-align:right;margin:12px 0 0">34 tỉnh thành sau sáp nhập 2025 · <span id="syncNote">Đang lưu trên trình duyệt này</span></p>
     </section>
@@ -51,7 +49,7 @@
         <div style="margin-top:14px;font-size:14px;color:#C9D4E2">Đã ghé qua thêm <span id="passed">0</span> tỉnh thành</div>
       </div>
       <div class="card pad">
-        <h2 style="font-size:18px;font-family:'Be Vietnam Pro',sans-serif;font-weight:700">Những nơi đã đến</h2>
+        <h2 style="font-size:18px;font-family:Arial,sans-serif;font-weight:700">Những nơi đã đến</h2>
         <ul class="mass-list" id="visited"><li class="note">Chưa có tỉnh nào. Hãy bấm vào bản đồ!</li></ul>
       </div>
       <button class="btn" type="button" id="saveBtn" style="justify-content:center">Lưu ảnh bản đồ</button>
@@ -73,10 +71,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="assets/js/config.js?v=20261220g"></script>
-<script src="assets/js/data.js?v=20261220g"></script>
-<script src="assets/js/common.js?v=20261220g"></script>
-<script src="assets/js/auth.js?v=20261220g"></script>
-<script src="assets/js/pilgrim.js?v=20261220g"></script>
+<script src="assets/js/config.js?v=20261225a"></script>
+<script src="assets/js/data.js?v=20261225a"></script>
+<script src="assets/js/common.js?v=20261225a"></script>
+<script src="assets/js/auth.js?v=20261225a"></script>
+<script src="assets/js/pilgrim.js?v=20261225a"></script>
 </body>
 </html>

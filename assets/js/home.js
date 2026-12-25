@@ -12,12 +12,16 @@
   $('bEyebrow').textContent = B.eyebrow;
   $('bTitle').textContent = B.title;
   $('bText').textContent = B.text;
+  $('bQuote').textContent = B.quote || '';
+  $('bQuote').hidden = !B.quote;
+  if (B.image) $('bImg').src = B.image; else $('bImg').remove();
   $('bLink').textContent = B.button + ' →';
   $('bLink').href = B.link;
 
   if (C.FORM_URL) { $('formLink').href = C.FORM_URL; $('formLink').hidden = false; }
 
-  const ICON = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2468A8" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5h6v5"/></svg>';
+  const ICON = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 38 V18 Q8 4 20 2 Q32 4 32 18 V38 Z" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/><rect x="18.5" y="10" width="3" height="20" fill="#fff"/><rect x="13" y="15" width="14" height="3" fill="#fff"/></svg>';
+  const TINTS = ['#5E6470', '#A9483A', '#1E3A6E', '#2F6A8F'];
   const link = (c) => `nha-tho.html?id=${encodeURIComponent(c.id)}`;
   const nextText = (c) => { const n = nextMass(c); return n ? `Lễ kế tiếp: ${n.label} ${n.time}` : 'Chưa có giờ lễ'; };
 
@@ -95,9 +99,9 @@
     const pick = all.filter((c) => c['Lễ Chúa Nhật'])
       .sort((a, b) => (/chính tòa/i.test(b.Category) - /chính tòa/i.test(a.Category)))
       .slice(0, 4);
-    $('featured').innerHTML = pick.map((c) => `
+    $('featured').innerHTML = pick.map((c, i) => `
       <a class="card ch-card" href="${link(c)}">
-        <div class="ph">${ICON}</div>
+        <div class="ph"><div style="background:${TINTS[i % 4]}">${ICON}</div></div>
         <div class="bd">
           <span class="tag">${esc(c['Giáo phận'])}</span>
           <h3>${esc(c['Tên nhà thờ'])}</h3>

@@ -28,7 +28,9 @@ window.SITE_CONFIG = {
   BANNER: {
     eyebrow: 'Mùa Giáng Sinh 2026',
     title: 'Mừng Chúa Giáng Sinh',
-    text: 'Cùng tìm giờ lễ đêm Giáng Sinh tại nhà thờ gần bạn.',
+    quote: '“Hôm nay, một Đấng Cứu Độ đã sinh ra cho anh em” — Lc 2,11',
+    text: 'Giờ lễ đêm 24/12 và ngày 25/12 tại các nhà thờ gần bạn.',
+    image: 'assets/img/giang-sinh.jpg',
     button: 'Xem giờ lễ Giáng Sinh',
     link: '#ban-do'
   }
